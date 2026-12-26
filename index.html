@@ -29,6 +29,16 @@ h1{line-height:1.45;letter-spacing:.015em;max-width:38ch;font-size:clamp(20px,3.
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes assemble{from{opacity:0}to{opacity:1}}
 @keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* Quiet entrance, followed by the original orbital animation. */
+main::before{animation:ambient-in 1.8s ease-out both}
+.orbit{animation:ambient-in 1.8s .15s ease-out both}
+.logo{animation:logo-in 1.3s .15s cubic-bezier(.2,.75,.3,1) both}
+h1{animation:appear 1.2s .72s both}
+.contact{position:absolute;inset-inline:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:0;color:#858585;font-size:11px;font-weight:400;letter-spacing:.07em;line-height:1.6;animation:ambient-in 1.2s 1.25s both}
+@keyframes ambient-in{from{opacity:0}to{opacity:1}}
+@keyframes logo-in{from{opacity:0;transform:translateY(8px) scale(.96);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-height:480px){main{padding-bottom:24px;gap:24px}.logo{width:clamp(100px,24vh,180px)}.contact{position:static;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
@@ -68,6 +78,7 @@ fill="currentColor" stroke="none">
 
 </div>
 <h1>Engineered by humans.<br>Enhanced by AI.<span>Built on open source.</span></h1>
+<footer class="contact" aria-label="Contact email">aio <span>[at]</span> sdev <span>[dot]</span> ch</footer>
 </main>
 </body>
 </html>
